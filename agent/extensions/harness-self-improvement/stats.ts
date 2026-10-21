@@ -19,6 +19,7 @@
  */
 import {readdirSync, readFileSync, statSync, writeFileSync} from "node:fs";
 import {join, basename} from "node:path";
+import {realPiAgentDir} from "./loop/lib/ledger.ts";
 
 const ARGS = process.argv.slice(2);
 const hasFlag = (name: string) => ARGS.includes(name);
@@ -28,8 +29,7 @@ const flagValue = (name: string): string | undefined => {
   return v && !v.startsWith("--") ? v : undefined;
 };
 
-const home = process.env.HOME ?? "";
-const dir = join(home, ".pi/agent/sessions");
+const dir = join(realPiAgentDir(), "sessions");
 const limit = Number(flagValue("--limit") ?? 500) || 500;
 
 // ---- session model ----
@@ -412,7 +412,7 @@ function selftest() {
 // can only be identified as skills if we know the name is a skill)
 const knownSkills = new Set<string>();
 try {
-  for (const e of readdirSync(join(home, ".pi/agent/skills"), { withFileTypes: true }))
+  for (const e of readdirSync(join(realPiAgentDir(), "skills"), { withFileTypes: true }))
     if (e.isDirectory())
       knownSkills.add(e.name);
 } catch {}
