@@ -34,7 +34,7 @@ type QuestionInput = {
 }
 
 /** Open the questionnaire UI on its first tab and return the rendered component. */
-function openQuestionnaireUI(params: { questions: QuestionInput[] }) {
+function openQuestionnaireUI(params: { questions: QuestionInput | QuestionInput[] }) {
   let component!: { render: (width: number) => string[], invalidate: () => void, handleInput: (data: string) => void };
   const ctx = {
     hasUI: true,
@@ -44,7 +44,7 @@ function openQuestionnaireUI(params: { questions: QuestionInput[] }) {
           fg: (_color: string, text: string) => text,
           bg: (_color: string, text: string) => text,
         };
-        component = factory({ requestRender() {} }, theme, {}, () => {}) as typeof component;
+        component = factory({ requestRender() {}, terminal: { rows: 24, columns: 80 } }, theme, {}, () => {}) as typeof component;
         return new Promise(() => {}); // UI stays open; we only inspect rendering
       },
     },
@@ -114,4 +114,31 @@ test("tab navigation preserves long text on every question tab", () => {
   expect(fitsWidth(lines, 40)).toBe(true);
   expect(normalized(plainText(lines))).toContain(normalized(`Question b: ${LONG_PROMPT}`));
   expect(normalized(plainText(lines))).toContain(normalized(LONG_DESCRIPTION));
+});
+
+test("single question object (not wrapped in an array) is accepted", () => {
+  const component = openQuestionnaireUI({ questions: qWithLongText("a") });
+  const lines = component.render(60);
+  expect(fitsWidth(lines, 60)).toBe(true);
+  expect(normalized(plainText(lines))).toContain(normalized(`Question a: ${LONG_PROMPT}`));
+});
+
+test("single-question form matches the removed question tool's help line", () => {
+  const component = openQuestionnaireUI({ questions: qWithLongText("a") });
+  const text = plainText(component.render(60));
+  expect(text).toContain("↑↓ navigate • Enter to select • Esc to cancel");
+  expect(text).not.toContain("Tab"); // no tab bar in single-question mode
+});
+
+test("single question: empty custom answer returns to the options list", () => {
+  const component = openQuestionnaireUI({ questions: qWithLongText("a") });
+  component.render(60);
+  component.handleInput("\x1b[B"); // down → option 2
+  component.handleInput("\x1b[B"); // down → "Type something."
+  component.handleInput("\r"); // enter → input mode
+  expect(plainText(component.render(60))).toContain("Your answer:");
+  component.handleInput("\r"); // empty submit → back to options
+  const text = plainText(component.render(60));
+  expect(text).not.toContain("Your answer:");
+  expect(text).toContain("↑↓ navigate");
 });

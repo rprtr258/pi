@@ -1,7 +1,7 @@
 /**
  * Questionnaire Tool - Unified tool for asking single or multiple questions
  *
- * Single question: simple options list
+ * Single question: option list identical to the removed "question" tool's form
  * Multiple questions: tab bar navigation between questions
  */
 
@@ -62,7 +62,9 @@ const QuestionSchema = Type.Object({
 });
 
 const QuestionnaireParams = Type.Object({
-  questions: Type.Array(QuestionSchema, { description: "Questions to ask the user" }),
+  questions: Type.Union([QuestionSchema, Type.Array(QuestionSchema)], {
+    description: "A single question or an array of questions to ask the user",
+  }),
 });
 
 function errorResult(
@@ -80,19 +82,20 @@ export default function questionnaire(pi: ExtensionAPI) {
     name: "questionnaire",
     label: "Questionnaire",
     description:
-      "Ask the user one or more questions. Use for clarifying requirements, getting preferences, or confirming decisions. For single questions, shows a simple option list. For multiple questions, shows a tab-based interface.",
+      "Ask the user one or more questions; accepts a single question or an array of questions. Use for clarifying requirements, getting preferences, or confirming decisions. Single questions show a simple option list; multiple questions show a tab-based interface.",
     parameters: QuestionnaireParams,
 
     async execute(_toolCallId, params, _signal, _onUpdate, ctx) {
       if (!ctx.hasUI) {
         return errorResult("Error: UI not available (running in non-interactive mode)");
       }
-      if (params.questions.length === 0) {
+      const rawQuestions = Array.isArray(params.questions) ? params.questions : [params.questions];
+      if (rawQuestions.length === 0) {
         return errorResult("Error: No questions provided");
       }
 
       // Normalize questions with defaults
-      const questions: Question[] = params.questions.map((q, i) => ({
+      const questions: Question[] = rawQuestions.map((q, i) => ({
         ...q,
         label: q.label || `Q${i + 1}`,
         allowOther: q.allowOther !== false,
@@ -174,8 +177,18 @@ export default function questionnaire(pi: ExtensionAPI) {
         // Editor submit callback
         editor.onSubmit = (value) => {
           if (!inputQuestionId) return;
-          const trimmed = value.trim() || "(no response)";
-          saveAnswer(inputQuestionId, trimmed, trimmed, true);
+          const trimmed = value.trim();
+          if (!trimmed && !isMulti) {
+            // Single-question mode keeps the removed "question" tool's behavior:
+            // empty submit returns to the options list instead of recording an answer.
+            inputMode = false;
+            inputQuestionId = null;
+            editor.setText("");
+            refresh();
+            return;
+          }
+          const answer = trimmed || "(no response)";
+          saveAnswer(inputQuestionId, answer, answer, true);
           inputMode = false;
           inputQuestionId = null;
           editor.setText("");
@@ -330,10 +343,20 @@ export default function questionnaire(pi: ExtensionAPI) {
           }
 
           // Content
-          if (inputMode && q) {
-            for (const line of wrapTextWithAnsi(theme.fg("text", ` ${q.prompt}`), width)) {
-              add(line);
+          const renderPrompt = (q: Question) => {
+            // Single-question mode must match the removed "question" tool's form
+            // exactly, which wrapped the prompt via addWrapped (aligned continuation).
+            if (isMulti) {
+              for (const line of wrapTextWithAnsi(theme.fg("text", ` ${q.prompt}`), width)) {
+                add(line);
+              }
+            } else {
+              addWrapped(" ", theme.fg("text", q.prompt));
             }
+          };
+
+          if (inputMode && q) {
+            renderPrompt(q);
             lines.push("");
             // Show options for reference
             renderOptions();
@@ -343,7 +366,7 @@ export default function questionnaire(pi: ExtensionAPI) {
               add(` ${line}`);
             }
             lines.push("");
-            add(theme.fg("dim", " Enter to submit • Esc to cancel"));
+            add(theme.fg("dim", isMulti ? " Enter to submit • Esc to cancel" : " Enter to submit • Esc to go back"));
           } else if (currentTab === questions.length) {
             add(theme.fg("accent", theme.bold(" Ready to submit")));
             lines.push("");
@@ -365,19 +388,21 @@ export default function questionnaire(pi: ExtensionAPI) {
               add(theme.fg("warning", ` Unanswered: ${missing}`));
             }
           } else if (q) {
-            for (const line of wrapTextWithAnsi(theme.fg("text", ` ${q.prompt}`), width)) {
-              add(line);
-            }
+            renderPrompt(q);
             lines.push("");
             renderOptions();
           }
 
-          lines.push("");
-          if (!inputMode) {
-            const help = isMulti
-              ? " Tab/←→ navigate • ↑↓ select • Enter confirm • Esc cancel"
-              : " ↑↓ navigate • Enter select • Esc cancel";
-            add(theme.fg("dim", help));
+          // Single-question layout mirrors the removed "question" tool exactly:
+          // the help line sits directly above the bottom border.
+          if (isMulti) {
+            lines.push("");
+            if (!inputMode) {
+              add(theme.fg("dim", " Tab/←→ navigate • ↑↓ select • Enter confirm • Esc cancel"));
+            }
+          } else if (!inputMode) {
+            lines.push("");
+            add(theme.fg("dim", " ↑↓ navigate • Enter to select • Esc to cancel"));
           }
           add(theme.fg("accent", "─".repeat(width)));
 
@@ -418,7 +443,8 @@ export default function questionnaire(pi: ExtensionAPI) {
     },
 
     renderCall(args, theme, _context) {
-      const qs = (args.questions as Question[]) || [];
+      const raw = args.questions as Question | Question[] | undefined;
+      const qs = Array.isArray(raw) ? raw : raw ? [raw] : [];
       const count = qs.length;
       const labels = qs.map((q) => q.label || q.id).join(", ");
       let text = theme.fg("toolTitle", theme.bold("questionnaire "));
