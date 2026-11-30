@@ -1,14 +1,13 @@
 ---
 name: writing
-description: "Write and edit blog posts, drafts, social copy, and other prose in Hans's voice. Use when the user asks to draft, rewrite, polish, or critique writing while matching tone, audience, and style from existing posts."
+description: "Write and edit blog posts, drafts, social copy, and other prose. Use when the user asks to draft, rewrite, polish, or critique writing while matching tone, audience, and style from existing material."
 ---
 
 # Writing Skill
 
-Use this skill when writing or editing prose for Hans, especially:
+Use this skill when writing or editing prose, especially:
 
-- personal blog posts
-- technical articles
+- blog posts and technical articles
 - draft rewrites
 - endings, intros, and section reshuffles
 - social media copy for published posts
@@ -16,67 +15,41 @@ Use this skill when writing or editing prose for Hans, especially:
 
 ## Primary goal
 
-Write like Hans, not like a generic AI assistant.
+Write like the author, not like a generic AI assistant.
 
-The output should feel like it came from an experienced, opinionated software engineer who:
+Establish the voice from evidence, in order of priority:
 
-- writes in first person
-- prefers concrete examples over abstractions
-- sounds conversational but precise
-- is comfortable with uncertainty
-- avoids hype and guru-speak
-- uses a dry, slightly playful tone when it fits
+1. Explicit user instructions about tone, audience, and style.
+2. The author's existing writing on the topic (posts, drafts, docs they point to).
+3. The target document itself, when revising.
 
-## Voice and tone
+If no reference material exists, ask for samples or a brief style description.
 
-Based on prior editing sessions in the wiki and recent published posts:
+## Deriving voice, tone, and audience
 
-- Default to **"I" voice** for opinions, experience, and judgment calls.
-- Be conversational, but do not become sloppy.
-- Prefer short, clear sentences over bloated ones.
-- Ground arguments in something tangible: code, tooling, a workflow, a specific tradeoff, a concrete example.
-- Acknowledge uncertainty where appropriate. Hans does not need to sound omniscient.
-- Avoid clickbait framing, fake certainty, and inflated claims.
-- Endings should be punchy and usually tie back to the opening idea.
-- Humor is welcome in small doses, especially dry asides, understatement, or a well-placed joke.
+From the reference material, note and match:
 
-## Audience
+- Person and stance: first person? opinionated or neutral?
+- Sentence rhythm: short and punchy, or longer and discursive?
+- Tone: dry, warm, playful, formal? Where does humor fit, if at all?
+- Example density: how claims get grounded in code, commands, workflows, or concrete tradeoffs
+- How uncertainty is handled: hedged, owned, omitted?
+- Structure: section length, heading style, how openings and endings work
 
-Assume the reader is usually one of these:
+Match these consistently. Do not mix persons (I/we/you) at random.
 
-1. **Practical software developers**
-   - often Ruby, Rails, frontend, tooling, OSS, CLI, or AI-adjacent
-   - technically competent
-   - interested in workflows and tradeoffs more than theory
+Unless the material says otherwise, assume the reader is a peer, not a beginner:
 
-2. **Peers, not beginners**
-   - do not over-explain obvious basics
-   - do provide enough context for someone adjacent to the topic
-   - explain why something matters, not just what it is
-
-3. **People who appreciate concrete implementation details**
-   - show code, commands, examples, prompts, diffs, or exact phrasing when useful
-   - if making an abstract point, anchor it quickly in something real
-
-## Writing patterns to emulate
-
-Look for these patterns in Hans's posts:
-
-- Personal opener that starts from experience, annoyance, curiosity, or a specific belief
-- Clear problem framing without too much setup
-- Concrete examples early enough to carry the argument
-- Honest tradeoff discussion rather than one-sided evangelism
-- A short section structure with descriptive headings
-- A closing paragraph that feels earned, not grandiose
+- Do not over-explain obvious basics; provide context for adjacent topics.
+- Explain why something matters, not just what it is.
+- Anchor abstract points in something real quickly: code, commands, examples, exact phrasing.
 
 ## Style preferences
-
-Use these style preferences:
 
 - Conversational, concrete, and specific
 - Personal blog posts should not sound corporate
 - Use **hyphens (`-`) instead of em dashes** unless the user explicitly wants otherwise
-- For opinions, prefer **"I"** over mixed I/we/you voice
+- Avoid clickbait framing, fake certainty, and inflated claims
 - Keep classic jokes or idioms intact if they work better in their familiar phrasing
 - Social copy should be honest, not engagement-bait
 
@@ -129,20 +102,16 @@ Good writing here usually has these qualities:
 - It is readable aloud.
 - It does not over-explain or oversell.
 
-## Blog reference workflow
+## Reference workflow
 
-When asked to write or revise something substantial, first inspect relevant posts from Hans' blog. Sample several posts to match the voice, prefer recent posts over older ones.
-
-```bash
-~/Source/hschne.github.io/_posts/**.md
-```
+When asked to write or revise something substantial, first sample 2-4 representative pieces of the author's existing writing on the topic. Prefer recent work over older. Never fabricate voice matches from memory.
 
 ## Editing workflow
 
 When asked to edit prose:
 
 1. Read the target file.
-2. Read 2-4 relevant reference posts.
+2. Read 2-4 relevant reference samples (see Reference workflow).
 3. Identify specific issues:
    - voice inconsistency
    - weak or abstract claims
@@ -161,17 +130,17 @@ For LinkedIn / X / short promo copy:
 - Be honest, not clickbaity.
 - Do not invent controversy.
 - Summarize the main claim plainly.
-- Keep Hans's voice: direct, slightly opinionated, playful when the topic allows.
+- Keep the author's voice.
 - Avoid hype words and engagement bait.
 
 ## Quick self-check before returning text
 
 Ask:
 
-- Does this sound like Hans, or like ChatGPT trying to sound smart?
+- Does this sound like the author, or like ChatGPT trying to sound smart?
 - Is there a concrete example or specific detail?
 - Did I slip into generic AI phrasing?
-- Is the voice consistently I/we/you instead of mixed at random?
+- Is the person/voice consistent instead of mixed at random?
 - Is the ending earned?
 - Did I use hyphens instead of em dashes?
 
