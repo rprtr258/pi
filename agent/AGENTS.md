@@ -18,6 +18,10 @@ IMPORTANT: always follow these rules.
 - Comments must carry information the code does not: why, constraints, provenance, failure modes. If deleting a comment loses nothing, delete it. Never narrate the next lines ("// Create the shaders" above createShader calls is slop).
 - Comments describe the present, never history: no dead provenance (ports from old projects, removed backends, predecessor implementations), no dangling off-repo decision-log labels ("step 3", "D7"), no resolved-transition wording ("used to X", "no longer X"). Live provenance (where code comes from) is fine; past states are git's archive.
 
+## Documents
+
+- Plans, designs, specs, docs — any written artifact — describe the present, as if written in one pass. When a decision is corrected, rewrite the affected passages to the new state; the conversation and VCS are the history. The edit itself leaves no trace: no transition wording ("switched to X", "no longer Y") and no references to decisions the text no longer contains. Such residue compounds — after a few corrections the artifact is a changelog of superseded decisions, and every later edit must reconcile the whole chain instead of the current state.
+
 ## Exploring the codebase
 
 - Before writing anything, read what already exists for the task.
