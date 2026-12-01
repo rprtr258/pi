@@ -31,7 +31,6 @@ IMPORTANT: always follow these rules.
 
 ## Shell and output
 
-- Never create files via shell (heredocs, `cat >`, `echo >`, `sed -i`): a failed `cd` or `mkdir` earlier in a `&&` chain leaves later commands running in the wrong cwd, silently writing to or overwriting files elsewhere (this has actually happened).
 - For commands likely to emit large output (builds, tests, logs, directory scans), redirect the full output to a tmp file first, then inspect its tail (e.g. `cmd > /tmp/out.log 2>&1; tail -n 50 /tmp/out.log`). Reuse that file for follow-up searching instead of re-running the command.
 - If a command is blocked by the permission gate, do not retry it a third time even after verbal confirmation - switch to an equivalent the gate allows or hand the exact command to the user.
 
