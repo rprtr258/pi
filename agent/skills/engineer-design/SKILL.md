@@ -2,9 +2,6 @@
 name: engineer-design
 description: |
   Design-engineering philosophy for UI polish, component design, animation decisions, and the invisible details that make software feel great. Use when the user wants to design, redesign, shape, critique, audit, polish, simplify, harden, animate, or improve a frontend interface: websites, landing pages, dashboards, product UI, components, forms, settings, onboarding, empty states, and native iOS or Android screens. Handles UX review, hierarchy, layout, typography, color, motion, UX copy, accessibility, responsive behavior, edge cases, screenshot-driven fixes, data visualization, native-app motion, generated visual assets, and design systems (DESIGN.md, tokens). Also for making bland UI bolder or loud UI quieter, or ambitious visual effects. Not for backend-only or non-UI tasks.
-allowed-tools:
-  - Bash(npx impeccable *)
-  - Bash(.pi/skills/engineer-design/scripts/impeccable *)
 ---
 
 # Design Engineering

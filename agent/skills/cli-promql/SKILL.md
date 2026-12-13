@@ -1,28 +1,8 @@
 ---
 name: cli-promql
 description: CLI for querying Prometheus and PromQL-compatible engines (Thanos, Cortex, VictoriaMetrics, Grafana Mimir, Grafana Tempo...) — instant queries, range queries, metric discovery (metrics/labels/meta subcommands), output formats (table/csv/json/graph). Apply when executing PromQL queries, troubleshooting performance issues on a software having observability, investigating latency/error rates/saturation, or analyzing time series data.
-license: MIT
 compatibility: Requires promql-cli and jq
 user-invocable: true
-metadata:
-  author: samber
-  version: "1.2.0"
-  openclaw:
-    emoji: "📊"
-    homepage: https://github.com/samber/cc-skills
-    install:
-      - kind: go
-        module: github.com/nalbury/promql-cli
-        bins: [promql]
-      - kind: brew
-        formula: jq
-        bins: [jq]
-    requires:
-      bins:
-        - promql
-        - jq
-    skill-library-version: "0.3.0"
-allowed-tools: Read Edit Write Glob Grep Agent Bash(promql:*) mcp__context7__resolve-library-id mcp__context7__query-docs AskUserQuestion
 ---
 
 # promql-cli — Prometheus Query CLI Skill

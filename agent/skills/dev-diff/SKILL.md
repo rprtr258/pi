@@ -4,8 +4,6 @@ description: >-
   Turn a PR, branch, commit, or git diff into an interactive visual recap with
   diagrams, file maps, API/schema summaries, annotated diffs, and focused review
   notes. Use when a PR, branch, commit, or git diff needs a visual recap.
-metadata:
-  visibility: exported
 ---
 
 # Visual Recap
@@ -78,4 +76,3 @@ A recap is a real, editable plan, so the forward-plan review loop applies: a rev
 - **comment anchors** — recap comments use the same anchor rules as forward plans; see "Interpreting comment anchors" in the visual-plan skill (coordinate frames, wireframe node ids, text-quote resolution, detached threads, routing via `resolutionTarget`).
 - **security** — data scoping, secret handling, and the hardcoded-secret rule the recap's redaction and visibility gating mirror.
 - **sharing** — org/login-gated visibility for the plan that holds the recap.
-

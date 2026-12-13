@@ -4,8 +4,6 @@ description: >-
   Turn ordinary text plans into rich interactive visual plans with diagrams,
   file maps, annotated code, open questions, and UI/prototype review when
   useful. Use when a text plan needs to become an interactive visual plan.
-metadata:
-  visibility: exported
 ---
 
 # Agent-Native Plans
